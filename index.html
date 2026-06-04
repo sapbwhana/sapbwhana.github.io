@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narendar Vanga — SAP BI/BW Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --ink-mid: #3d3d5c;
+    --ink-light: #7a7a9a;
+    --accent: #c0974f;
+    --accent-light: #f0e6d0;
+    --bg: #faf8f4;
+    --white: #ffffff;
+    --border: #e8e4dc;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 48px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink);
+    padding: 52px 56px 44px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13.5px;
+    font-weight: 300;
+  }
+  .contact-item a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+  }
+  .contact-item a:hover { color: var(--accent); }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* BODY LAYOUT */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 48px 48px 48px 56px;
+    border-right: 1px solid var(--border);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    padding: 48px 36px 48px 36px;
+    background: var(--bg);
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 44px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-item { margin-bottom: 32px; }
+  .exp-item:last-child { margin-bottom: 0; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .exp-date {
+    font-size: 12px;
+    color: var(--ink-light);
+    white-space: nowrap;
+    padding-top: 3px;
+    font-weight: 300;
+  }
+  .exp-company {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+  }
+  .exp-meta {
+    font-size: 12.5px;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .exp-desc {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    margin-bottom: 12px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .bullets { list-style: none; }
+  .bullets li {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* SIDEBAR SECTIONS */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11.5px;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--ink-mid);
+    background: var(--white);
+  }
+
+  .cert-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-item:last-child { border-bottom: none; }
+  .cert-code {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .cert-name {
+    font-size: 12.5px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .lang-item:last-child { border-bottom: none; }
+  .lang-level {
+    font-size: 11.5px;
+    color: var(--ink-light);
+    font-weight: 300;
+  }
+
+  .summary-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 700px) {
+    .page { margin: 0; border-radius: 0; }
+    .body { grid-template-columns: 1fr; }
+    .main { padding: 32px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+    .sidebar { padding: 32px 24px; }
+    .header { padding: 36px 24px 32px; }
+    .name { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="name">Narendar Vanga</div>
+    <div class="title">SAP BI/BW &amp; Analytics Consultant</div>
+    <div class="contact-row">
+      <div class="contact-item"><span class="dot"></span> Mumbai, Maharashtra, India</div>
+      <div class="contact-item"><span class="dot"></span> <a href="tel:+919699922889">+91 96999 22889</a></div>
+      <div class="contact-item"><span class="dot"></span> <a href="mailto:narendar.1ga@gmail.com">narendar.1ga@gmail.com</a></div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MAIN COLUMN -->
+    <div class="main">
+
+      <!-- PROFILE -->
+      <div class="section">
+        <div class="section-label">Profile</div>
+        <div class="summary-box">
+          9.5 years of experience in SAP BI/BW, BW on HANA, Native HANA, and SAP Analytics Cloud (SAC) with end-to-end implementations. Strong working knowledge of Azure DevOps tools, SAP Datasphere, and SAP Business Data Cloud (BDC).
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <div class="section-label">Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">SAP Datasphere &amp; Azure Consultant</div>
+            <div class="exp-date">Dec 2025 – Present</div>
+          </div>
+          <div class="exp-company">Takeda</div>
+          <div class="exp-meta">Client: Air France-KLM &nbsp;·&nbsp; Mumbai, India</div>
+          <div class="exp-desc">Air France is the flag carrier of France and a founding member of the SkyTeam airline alliance.</div>
+          <ul class="bullets">
+            <li>Led POC for SAP Datasphere and its integration with Azure DevOps tooling.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">SAP Datasphere &amp; Azure Consultant</div>
+            <div class="exp-date">Jul 2025 – Dec 2025</div>
+          </div>
+          <div class="exp-company">TCS</div>
+          <div class="exp-meta">Client: Air France-KLM &nbsp;·&nbsp; Mumbai, India</div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">SAP BW/4HANA &amp; SAC Consultant</div>
+            <div class="exp-date">Oct 2020 – Jul 2025</div>
+          </div>
+          <div class="exp-company">Capgemini</div>
+          <div class="exp-meta">Client: Equinor ASA &nbsp;·&nbsp; Norway</div>
+          <div class="exp-desc">Equinor is a Norwegian multinational energy company with operations in 36 countries.</div>
+          <ul class="bullets">
+            <li>Designed and implemented SAP BW on HANA data models, significantly improving data retrieval times.</li>
+            <li>Developed and optimized ETL processes ensuring data accuracy across multiple business units.</li>
+            <li>Built BEx queries and dashboards delivering actionable insights to management.</li>
+            <li>Developed and maintained interactive dashboards in SAP Analytics Cloud for cross-departmental stakeholders.</li>
+            <li>Applied predictive analytics and smart insights in SAC to drive business strategy recommendations.</li>
+            <li>Integrated SAC with SAP BW, SAP HANA, and third-party data sources for real-time reporting.</li>
+            <li>Designed and automated scheduled KPI reports and alerts for executive leadership.</li>
+            <li>Conducted end-user training and workshops on SAC self-service analytics.</li>
+            <li>Participated in deployment and migration of reporting solutions to SAC, ensuring data governance compliance.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">SAP HANA/BW Consultant</div>
+            <div class="exp-date">Apr 2019 – Sep 2020</div>
+          </div>
+          <div class="exp-company">Capgemini</div>
+          <div class="exp-meta">Client: Rockwell Automation &nbsp;·&nbsp; Mumbai, India</div>
+          <div class="exp-desc">Rockwell Automation is an American provider of industrial automation and IT, including Allen-Bradley and Rockwell Software brands.</div>
+          <ul class="bullets">
+            <li>Created Advanced DSOs, Composite Providers, Info Packages, Transformations, and DTPs.</li>
+            <li>Activated and enhanced Business Content SD data sources; carried out LO Extraction.</li>
+            <li>Built BW queries using RKFs, CKFs, variables, filters, and free characteristics.</li>
+            <li>Created and managed Process Chains for master and transaction data loads.</li>
+            <li>Resolved data load errors post go-live and maintained housekeeping process chains.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">SAP BW Associate Consultant</div>
+            <div class="exp-date">Apr 2018 – Mar 2019</div>
+          </div>
+          <div class="exp-company">Capgemini</div>
+          <div class="exp-meta">Client: McKesson Corporation &nbsp;·&nbsp; Mumbai, India</div>
+          <div class="exp-desc">McKesson is a leading American pharmaceutical distributor and health IT company.</div>
+          <ul class="bullets">
+            <li>Created and maintained InfoCubes, DSOs, Multi Providers, and InfoObjects.</li>
+            <li>Activated FI data sources and managed data extraction and replication to BW.</li>
+            <li>Performed InfoCube performance tuning — indexing, compression, and rollup.</li>
+            <li>Transported objects across Dev, QA, Pre-Prod, and Production landscapes.</li>
+          </ul>
+        </div>
+
+      </div><!-- /experience -->
+
+    </div><!-- /main -->
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- EDUCATION -->
+      <div class="section">
+        <div class="section-label">Education</div>
+        <div class="skill-name">Bachelor of Engineering</div>
+        <div style="font-size:13px; color:var(--ink-light); line-height:1.6;">MGM College of Engineering and Technology<br>Mumbai, India</div>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="section">
+        <div class="section-label">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-name">SAP BW / BW on HANA</div>
+          <div class="skill-tags">
+            <span class="tag">Data Modeling</span>
+            <span class="tag">ETL</span>
+            <span class="tag">BEx Query</span>
+            <span class="tag">Performance Tuning</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-name">SAP BW/4HANA</div>
+          <div class="skill-tags">
+            <span class="tag">Modeling</span>
+            <span class="tag">Extraction</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-name">SAP Analytics Cloud</div>
+          <div class="skill-tags">
+            <span class="tag">Story Creation</span>
+            <span class="tag">Data Viz</span>
+            <span class="tag">Predictive Analytics</span>
+            <span class="tag">Data Connectivity</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-name">SAP Datasphere</div>
+          <div class="skill-tags">
+            <span class="tag">Data Modelling</span>
+            <span class="tag">Analytical Models</span>
+            <span class="tag">Replication Flows</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-name">Other</div>
+          <div class="skill-tags">
+            <span class="tag">Azure Fundamentals</span>
+            <span class="tag">SAP BDC</span>
+            <span class="tag">Azure DevOps</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section">
+        <div class="section-label">Certifications</div>
+
+        <div class="cert-item">
+          <div class="cert-code">C_BCBDC_2505</div>
+          <div class="cert-name">SAP Certified Associate – SAP Business Data Cloud</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-code">C_BW4HANA_27</div>
+          <div class="cert-name">SAP Certified Associate – Reporting, Modeling &amp; Data Acquisition with SAP BW/4HANA 2.x</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-code">C_SAC_2221</div>
+          <div class="cert-name">SAP Certified Associate – SAP Analytics Cloud</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-code">SAP HANA 2.0</div>
+          <div class="cert-name">SAP Certified Application Associate – SAP HANA 2.0 (SPS05)</div>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="section">
+        <div class="section-label">Languages</div>
+        <div class="lang-item"><span>English</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span>Hindi</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span>Telugu</span><span class="lang-level">Native</span></div>
+        <div class="lang-item"><span>Marathi</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-item"><span>Norwegian</span><span class="lang-level">A1 (A2 in progress)</span></div>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /body -->
+</div>
+</body>
+</html>
